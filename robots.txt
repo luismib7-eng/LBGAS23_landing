@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.TU-DOMINIO.mx/sitemap.xml
