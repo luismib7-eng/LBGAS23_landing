@@ -13,6 +13,10 @@
 # persist-credentials: false en una carpeta aparte, y el único `git push` corre
 # dentro de la carpeta de ESTE repositorio.
 #
+# El nombre del repositorio del tablero NO aparece aquí: vive en el secreto
+# TABLERO_REPO (Settings → Secrets and variables → Actions). Se usa un secreto y no
+# una variable porque GitHub enmascara los secretos en los registros públicos.
+#
 # Si el cálculo falla, no se publica nada: el sitio sigue con su último corte bueno.
 name: Cifras semanales del sitio
 
@@ -39,6 +43,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Verificar configuración
+        env:
+          TABLERO_REPO: ${{ secrets.TABLERO_REPO }}
+        run: |
+          if [ -z "$TABLERO_REPO" ]; then
+            echo "::error::Falta el secreto TABLERO_REPO (Settings → Secrets and variables → Actions → New repository secret). Su valor es el repositorio del tablero, en formato dueño/nombre. No se publicó nada."
+            exit 1
+          fi
+
       - name: Sitio
         uses: actions/checkout@v5
         with:
@@ -47,10 +60,10 @@ jobs:
       - name: Tablero (solo lectura, solo tres archivos)
         uses: actions/checkout@v5
         with:
-          repository: luismib7-eng/LB-GAS-23_Dashboard
+          repository: ${{ secrets.TABLERO_REPO }}
           path: tablero
-          # Si el tablero es privado, crea el secreto TABLERO_LECTURA con un token de
-          # grano fino limitado a ese repositorio y a «Contents: Read-only».
+          # Si el tablero es privado, crea además el secreto TABLERO_LECTURA con un
+          # token de grano fino limitado a ese repositorio y a «Contents: Read-only».
           token: ${{ secrets.TABLERO_LECTURA || github.token }}
           persist-credentials: false
           fetch-depth: 1

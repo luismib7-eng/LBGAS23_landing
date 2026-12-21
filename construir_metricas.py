@@ -20,7 +20,7 @@ Reglas que hace cumplir:
 
 Uso:
   python3 construir_metricas.py --origen ruta/al/clon/del/tablero
-  python3 construir_metricas.py --origen https://raw.githubusercontent.com/luismib7-eng/LB-GAS-23_Dashboard/main
+  python3 construir_metricas.py --origen https://raw.githubusercontent.com/<dueño>/<repositorio-del-tablero>/main
   python3 construir_metricas.py --solo-html   (no recalcula: aplica contexto.json con las cifras ya incrustadas)
 """
 import argparse
