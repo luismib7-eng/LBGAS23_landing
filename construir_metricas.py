@@ -410,9 +410,27 @@ def esc(t):
 
 
 # ----------------------------------------------------------- gráficas SVG
-def svg_peldanos(peldanos, tope, promedio, ancho=560, alto=260, clase="peldanos"):
+def tip_peldano(p, tope, promedio, ambito):
+    """Texto del globo de cada barra: qué es, cuántas y cómo se lee. Solo usa la cifra
+    de la propia barra, el promedio y el tope del pacto."""
+    partes = [f'${p["precio"]:.2f} · {p["estaciones"]:,} estaciones ({p["pct"]:.1f}% de las que venden Regular {ambito}).']
+    if p["precio"] < promedio:
+        partes.append(f'Por debajo del promedio {ambito} (${promedio:.2f}).')
+    else:
+        partes.append(f'En o por encima del promedio {ambito} (${promedio:.2f}).')
+    if p["precio"] >= tope - 1e-9:
+        partes.append(f'En o por encima del tope del pacto (${tope:.2f}): no cumple «menor a».')
+    else:
+        partes.append(f'Cumple el tope del pacto (menor a ${tope:.2f}).')
+    if p["pct"] >= 20:
+        partes.append('Un centavo por debajo de este peldaño rebasa a todas estas estaciones a la vez.')
+    return " ".join(partes)
+
+
+def svg_peldanos(peldanos, tope, promedio, ancho=560, alto=260, clase="peldanos", ambito="del país"):
     """Barras por precio exacto. Verde = por debajo del promedio del ámbito
-    (semántica del tablero); línea dorada = tope del pacto."""
+    (semántica del tablero); línea dorada = tope del pacto. Cada barra es enfocable
+    y lleva su explicación en data-tip (globo al pasar el cursor, tocar o tabular)."""
     if not peldanos:
         return '<p class="nota">Sin datos suficientes en este corte.</p>'
     n = len(peldanos)
@@ -420,8 +438,8 @@ def svg_peldanos(peldanos, tope, promedio, ancho=560, alto=260, clase="peldanos"
     izq, der, arr, aba = 8, 8, 26, 40
     w = (ancho - izq - der) / n
     h = alto - arr - aba
-    partes = [f'<svg class="{clase}" viewBox="0 0 {ancho} {alto}" role="img" '
-              f'aria-label="Estaciones por precio exacto de Regular">']
+    partes = [f'<svg class="{clase} interactivo" viewBox="0 0 {ancho} {alto}" role="group" '
+              f'aria-label="Estaciones por precio exacto de Regular {ambito}. Pase el cursor o enfoque cada barra para leerla.">']
     tope_x = None
     for i, p in enumerate(peldanos):
         bh = max(2.0, h * p["estaciones"] / mx)
@@ -429,9 +447,11 @@ def svg_peldanos(peldanos, tope, promedio, ancho=560, alto=260, clase="peldanos"
         y = arr + h - bh
         bajo = p["precio"] < promedio
         cls = "p p--bajo" if bajo else "p"
+        tip = esc(tip_peldano(p, tope, promedio, ambito))
         partes.append(
-            f'<g class="{cls}"><title>${p["precio"]:.2f}: {p["estaciones"]:,} estaciones ({p["pct"]:.1f}%)</title>'
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w * 0.72:.1f}" height="{bh:.1f}" rx="2"/>'
+            f'<g class="{cls}" tabindex="0" role="img" aria-label="{tip}" data-tip="{tip}">'
+            f'<rect class="p__zona" x="{izq + i * w:.1f}" y="{arr - 10}" width="{w:.1f}" height="{h + 10 + aba:.1f}"/>'
+            f'<rect class="p__barra" x="{x:.1f}" y="{y:.1f}" width="{w * 0.72:.1f}" height="{bh:.1f}" rx="2"/>'
             f'<text class="p__n" x="{x + w * 0.36:.1f}" y="{y - 6:.1f}">{p["estaciones"]:,}</text>'
             f'<text class="p__precio" x="{x + w * 0.36:.1f}" y="{alto - aba + 18:.1f}">{p["precio"]:.2f}</text></g>')
         if tope_x is None and p["precio"] >= tope - 1e-9:
@@ -445,18 +465,25 @@ def svg_peldanos(peldanos, tope, promedio, ancho=560, alto=260, clase="peldanos"
 
 
 def svg_barra(t, estricta):
-    """Barra 100% de diésel: menor / exacto en el tope / por encima."""
+    """Barra 100% de diésel: menor / exacto en el tope / por encima. Cada tramo explica
+    su conteo y cómo lo trata cada lectura."""
     a, b, c = t["cumple_estricto_pct"], t["en_tope_exacto_pct"], t["por_encima_pct"]
     tot = a + b + c
-    a, b, c = 100 * a / tot, 100 * b / tot, 100 * c / tot
+    wa, wb, wc = 100 * a / tot, 100 * b / tot, 100 * c / tot
     clase_b = "s s--tope" if estricta else "s s--bajo s--absorbido"
     nombre = "Lectura estricta" if estricta else "Lectura laxa"
     inc = t["incumple_estricto_pct"] if estricta else t["incumple_laxo_pct"]
-    return (f'<svg class="barra" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" '
+    ta = esc(f'Menor a $27.00: {t["cumple_estricto"]:,} estaciones ({a:.1f}%). Cumplen en cualquier lectura.')
+    if estricta:
+        tb = esc(f'Exactamente $27.00: {t["en_tope_exacto"]:,} estaciones ({b:.1f}%). El boletín dice «menor a 27»: aquí cuentan como incumplimiento.')
+    else:
+        tb = esc(f'Exactamente $27.00: {t["en_tope_exacto"]:,} estaciones ({b:.1f}%). En la lectura laxa se cuentan como cumplidas.')
+    tc = esc(f'Por encima de $27.00: {t["por_encima"]:,} estaciones ({c:.1f}%). Incumplen en ambas lecturas.')
+    return (f'<svg class="barra interactivo" viewBox="0 0 100 10" preserveAspectRatio="none" role="group" '
             f'aria-label="{nombre}: incumple el {inc:.1f}% de las estaciones con diésel">'
-            f'<rect class="s s--bajo" x="0" y="0" width="{a:.2f}" height="10"/>'
-            f'<rect class="{clase_b}" x="{a:.2f}" y="0" width="{b:.2f}" height="10"/>'
-            f'<rect class="s s--sobre" x="{a + b:.2f}" y="0" width="{c:.2f}" height="10"/></svg>')
+            f'<rect class="s s--bajo" x="0" y="0" width="{wa:.2f}" height="10" tabindex="0" role="img" aria-label="{ta}" data-tip="{ta}"/>'
+            f'<rect class="{clase_b}" x="{wa:.2f}" y="0" width="{wb:.2f}" height="10" tabindex="0" role="img" aria-label="{tb}" data-tip="{tb}"/>'
+            f'<rect class="s s--sobre" x="{wa + wb:.2f}" y="0" width="{wc:.2f}" height="10" tabindex="0" role="img" aria-label="{tc}" data-tip="{tc}"/></svg>')
 
 
 def svg_serie(fechas, valores, tope, excluir=(), ancho=560, alto=150):
@@ -478,14 +505,16 @@ def svg_serie(fechas, valores, tope, excluir=(), ancho=560, alto=150):
 
     d = " ".join(("M" if i == 0 else "L") + f"{X(i):.1f},{Y(v):.1f}" for i, (_, v) in enumerate(pts))
     ty = Y(tope)
-    return (f'<svg class="serie__svg" viewBox="0 0 {ancho} {alto}" role="img" '
+    puntos = "|".join(f"{f}:{v:.2f}:{X(i):.1f}:{Y(v):.1f}" for i, (f, v) in enumerate(pts))
+    return (f'<svg class="serie__svg interactivo" data-puntos="{puntos}" viewBox="0 0 {ancho} {alto}" role="img" '
             f'aria-label="Promedio nacional de diésel por día, de {fecha(fechas[0])} a {fecha(fechas[-1])}, '
             f'entre ${min(vs):.2f} y ${max(vs):.2f}">'
             f'<line class="tope" x1="{izq}" y1="{ty:.1f}" x2="{ancho - der}" y2="{ty:.1f}"/>'
             f'<text class="eje" x="{izq - 6}" y="{Y(hi) + 8:.1f}" text-anchor="end">{hi:.2f}</text>'
             f'<text class="eje eje--oro" x="{izq - 6}" y="{ty + 4:.1f}" text-anchor="end">{tope:.2f}</text>'
             f'<text class="eje" x="{izq - 6}" y="{Y(lo):.1f}" text-anchor="end">{lo:.2f}</text>'
-            f'<path class="serie__linea" d="{d}"/>'
+            f'<path class="serie__linea" d="{d}" pathLength="1"/>'
+            f'<line class="serie__guia" x1="0" y1="{arr}" x2="0" y2="{alto - aba}"/><circle class="serie__punto" cx="-10" cy="-10" r="4.5"/>'
             f'<text class="eje" x="{izq}" y="{alto - 4}">{fecha(fechas[0])}</text>'
             f'<text class="eje" x="{ancho - der}" y="{alto - 4}" text-anchor="end">{fecha(fechas[-1])}</text></svg>')
 
@@ -508,7 +537,7 @@ def bloque_plaza(nombre, e, corte):
         out.append(f'<div><dt>{t}</dt><dd class="cifra{c}">{v}</dd></div>')
     out.append('</dl>')
     out.append('<div class="plaza__escalera"><p class="plaza__sub">Los precios de Regular más publicados en el estado</p>')
-    out.append(svg_peldanos(r["peldanos"], 24.0, r["promedio"] or 0, ancho=560, alto=220, clase="peldanos peldanos--plaza"))
+    out.append(svg_peldanos(r["peldanos"], 24.0, r["promedio"] or 0, ancho=560, alto=220, clase="peldanos peldanos--plaza", ambito="del estado"))
     out.append('</div>')
     out.append(f'<p class="nota">Corte del {fecha(corte)} · {r["n"]:,} estaciones con Regular y {d["n"]:,} con diésel · '
                'verde: por debajo del promedio del estado · dorado: tope del pacto.</p>')
@@ -540,6 +569,29 @@ def bloque_licencia_precio(c):
     return (f'<p class="licencia__monto"><span class="mono">${c["mensual"]:,}</span> / mes</p>'
             f'<p class="licencia__monto licencia__monto--b">o <span class="mono">${c["anual"]:,}</span> al año</p>'
             '<p class="nota">Más IVA.</p>')
+
+
+def bloque_noticias(ctx):
+    notas = sorted(ctx.get("noticias", []), key=lambda n: n["fecha"], reverse=True)[:4]
+    if not notas:
+        return '<p class="nota">Sin notas recientes del sector.</p>'
+    out = [f'<p class="noticias__revisado"><span class="punto-vivo" aria-hidden="true"></span>'
+           f'Revisado el <time datetime="{esc(ctx["noticias_revisado"])}">{fecha(ctx["noticias_revisado"])}</time> · se actualiza cada semana</p>',
+           '<div class="noticias">']
+    for i, n in enumerate(notas):
+        for k in ("fecha", "fuente", "titulo", "resumen", "url"):
+            if not n.get(k):
+                raise ValueError(f"noticia sin «{k}»: {n.get('titulo', '?')}")
+        if not n["url"].startswith("https://"):
+            raise ValueError(f"noticia con enlace no https: {n['titulo']}")
+        via = f' · {esc(n["con_datos_de"])}' if n.get("con_datos_de") else ""
+        lectura = f'<p class="noticia__lectura">{esc(n["lectura"])}</p>' if n.get("lectura") else ""
+        out.append(f'<article class="noticia{" noticia--principal" if i == 0 else ""}">'
+                   f'<p class="noticia__meta"><time datetime="{esc(n["fecha"])}">{fecha(n["fecha"])}</time> · {esc(n["fuente"])}{via}</p>'
+                   f'<h3>{esc(n["titulo"])}</h3><p>{esc(n["resumen"])}</p>{lectura}'
+                   f'<a class="noticia__enlace" href="{esc(n["url"])}" rel="noopener" target="_blank">Leer la fuente <span aria-hidden="true">→</span></a></article>')
+    out.append('</div>')
+    return "".join(out)
 
 
 def reemplazar_bloque(s, nombre, contenido):
@@ -622,6 +674,7 @@ def inyectar(s, m, ctx):
     s = reemplazar_bloque(s, "condiciones", "\n".join(f"<li>{esc(c)}</li>" for c in pl["condiciones"]))
     s = reemplazar_bloque(s, "licencia", "\n".join(f"<li>{esc(c)}</li>" for c in pl["comercializadora"]["incluye"]))
     s = reemplazar_bloque(s, "licencia-precio", bloque_licencia_precio(pl["comercializadora"]))
+    s = reemplazar_bloque(s, "noticias", bloque_noticias(ctx))
     return s, usados
 
 

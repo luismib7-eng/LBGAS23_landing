@@ -21,15 +21,6 @@
       "url": "https://www.elimparcial.com/mexico/2026/12/05/gobierno-buscara-extender-acuerdos-gasolineros-en-2027-para-contener-precios-de-magna-y-diesel/"
     }
   },
-  "onexpo": {
-    "fecha": "2026-12-09",
-    "texto": "En conferencia del 9 de diciembre de 2026, la ONEXPO declaró un margen operativo promedio de $2.10 por litro en Magna y $1.58 en diésel, y pidió reconocer alrededor de $0.50 adicionales en Magna y entre $0.70 y $0.80 en diésel para 2027.",
-    "advertencia": "Es un promedio declarado por una cámara, no el margen de ninguna estación. El tablero no lo usa como margen: sin el costo por litro que usted captura, muestra diferencial, no margen.",
-    "fuente": {
-      "titulo": "Expansión, 9 de diciembre de 2026",
-      "url": "https://expansion.mx/empresas/2026/12/09/gasolineros-piden-reconocer-inflacion-salarios-y-regulacion"
-    }
-  },
   "sat": "Los controles volumétricos están en el Anexo 21 de la Resolución Miscelánea Fiscal 2026. Son obligación de cada estación ante el SAT; el tablero no los lee ni los sustituye.",
   "contacto": {
     "whatsapp": "523311776490",
@@ -112,5 +103,45 @@
       ],
       "fuente": "Propuesta vigente de Licencia Comercializadora Regional (octubre de 2026)"
     }
-  }
+  },
+  "noticias_revisado": "2026-12-21",
+  "_noticias": "Bloque «El sector, al día». Lo renueva cada semana una tarea programada que revisa la página de ONEXPO Nacional y medios del sector. Reglas: máximo 4 notas, de la más reciente a la más antigua, ninguna de más de 60 días; resumen propio (sin copiar frases de la fuente); cifras de terceros solo como las declaró la fuente, con su fecha; nunca cifras del tablero dentro del texto (cambian cada semana); siempre con enlace.",
+  "noticias": [
+    {
+      "fecha": "2026-12-17",
+      "fuente": "ONEXPO Nacional",
+      "con_datos_de": "PetroIntelligence, vía Surtidores Latam",
+      "titulo": "La CNE no otorgó permisos para nuevas gasolineras en noviembre",
+      "resumen": "De enero a noviembre de 2026 se emitieron 126 permisos, contra 397 en todo 2025, y 316 solicitudes siguen pendientes desde 2024, según el recuento que retomó la ONEXPO.",
+      "lectura": "Con un padrón que casi no crece, su competencia es la que ya está en su radio.",
+      "url": "https://onexpo.com.mx/NOTICIAS/RESTRICCION-DE-PERMISOS-COMPLICA-NUEVOS-PROYECTOS_xOdgS/"
+    },
+    {
+      "fecha": "2026-12-14",
+      "fuente": "Profeco",
+      "con_datos_de": "vía Tiempo",
+      "titulo": "Profeco: diésel promedia $26.98 y Regular $23.69",
+      "resumen": "Con corte al 11 de diciembre, los promedios nacionales de ambos combustibles quedaron por debajo de los topes acordados; el del diésel, dos centavos abajo de $27.00.",
+      "lectura": "Un promedio pegado al tope puede esconder a miles de estaciones que publican exactamente $27.00. El tablero las cuenta una por una.",
+      "url": "https://www.tiempo.com.mx/local/promedia-diesel-2698-y-gasolina-regular-2369-en-mexico-profeco/"
+    },
+    {
+      "fecha": "2026-12-09",
+      "fuente": "ONEXPO Nacional",
+      "con_datos_de": "vía Expansión",
+      "titulo": "El gremio pide reconocer +$0.50 en Magna y hasta +$0.80 en diésel para 2027",
+      "resumen": "La ONEXPO declaró un margen operativo promedio de $2.10 por litro en Magna y $1.58 en diésel, y pidió ajustes por inflación, salarios y regulación.",
+      "lectura": "Es un promedio declarado por la cámara, no el margen de ninguna estación: sin su costo por litro, el tablero muestra diferencial, no margen.",
+      "url": "https://expansion.mx/empresas/2026/12/09/gasolineros-piden-reconocer-inflacion-salarios-y-regulacion"
+    },
+    {
+      "fecha": "2026-11-30",
+      "fuente": "Líder Empresarial",
+      "con_datos_de": "",
+      "titulo": "Acuerdo 177/2026: las gasolineras, rumbo a los pagos digitales",
+      "resumen": "El acuerdo incluye la venta de gasolina y diésel entre las actividades que podrán operar solo con pagos electrónicos; Hacienda aclaró que el efectivo sigue en diciembre y que la transición será gradual a partir de 2027.",
+      "lectura": "",
+      "url": "https://www.liderempresarial.com/guanajuato-gasolineras-pagos-digitales-2027/"
+    }
+  ]
 }
