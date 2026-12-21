@@ -1,0 +1,116 @@
+{
+  "_nota": "Archivo editado A MANO y PÚBLICO (se sirve con el sitio). Todo lo que no se calcula del padrón vive aquí, con su fuente y su fecha. Después de editarlo en GitHub, ve a Actions → «Cifras semanales del sitio» → «Run workflow»: el robot reescribe index.html con estos textos y el corte más reciente. Nunca pongas aquí datos fiscales, bancarios ni nombres de clientes.",
+  "revisado": "2026-12-21",
+  "sitio_url": "https://luismib7-eng.github.io/LBGAS23_landing/",
+  "_sitio_url": "Dirección pública del sitio, con / al final. WhatsApp y LinkedIn necesitan la URL absoluta de la imagen de vista previa (og-image.png). Cámbiala cuando exista el dominio.",
+  "pacto": {
+    "nombre": "Estrategia Nacional para Estabilizar el Precio de la Gasolina Regular y el Diésel",
+    "estado": "Renovada el 31 de agosto de 2026 por seis meses; vigente a febrero de 2027, con revisión anunciada para enero de 2027.",
+    "naturaleza": "Es un acuerdo voluntario entre el Gobierno Federal y el sector gasolinero, no una norma con multa automática. Excederlo es un riesgo reputacional y comercial: exposición en los monitoreos de Profeco y pérdida de competitividad.",
+    "regular": "menor a $24.00 por litro",
+    "diesel": "menor a $27.00 por litro",
+    "premium": "sin compromiso de precio",
+    "frontera": "En las franjas fronterizas el boletín dice que el precio será «todavía menor» por el IVA de 8%, sin publicar una cifra. Por eso este sitio no usa un tope fronterizo.",
+    "cita_boletin": "menor a 27 pesos por litro",
+    "fuente_boletin": {
+      "titulo": "SENER · Comunicado 70/2026, 20 de agosto de 2026",
+      "url": "https://www.bmv.com.mx/docs-pub/eventemi/eventemi_1583595_1.pdf"
+    },
+    "fuente_vigencia": {
+      "titulo": "El Imparcial, 5 de diciembre de 2026",
+      "url": "https://www.elimparcial.com/mexico/2026/12/05/gobierno-buscara-extender-acuerdos-gasolineros-en-2027-para-contener-precios-de-magna-y-diesel/"
+    }
+  },
+  "onexpo": {
+    "fecha": "2026-12-09",
+    "texto": "En conferencia del 9 de diciembre de 2026, la ONEXPO declaró un margen operativo promedio de $2.10 por litro en Magna y $1.58 en diésel, y pidió reconocer alrededor de $0.50 adicionales en Magna y entre $0.70 y $0.80 en diésel para 2027.",
+    "advertencia": "Es un promedio declarado por una cámara, no el margen de ninguna estación. El tablero no lo usa como margen: sin el costo por litro que usted captura, muestra diferencial, no margen.",
+    "fuente": {
+      "titulo": "Expansión, 9 de diciembre de 2026",
+      "url": "https://expansion.mx/empresas/2026/12/09/gasolineros-piden-reconocer-inflacion-salarios-y-regulacion"
+    }
+  },
+  "sat": "Los controles volumétricos están en el Anexo 21 de la Resolución Miscelánea Fiscal 2026. Son obligación de cada estación ante el SAT; el tablero no los lee ni los sustituye.",
+  "contacto": {
+    "whatsapp": "523311776490",
+    "whatsapp_visible": "33 1177 6490",
+    "correo": "lbgas23@gmail.com",
+    "ciudad": "Guadalajara, Jalisco"
+  },
+  "planes": {
+    "fuente": "Lista de precios del 16 de octubre de 2026",
+    "iva": "Todos los precios son más IVA.",
+    "regla": "$1,500 la primera estación, $700 cada sucursal adicional, y a partir de la sexta el precio deja de subir.",
+    "tramos": [
+      {
+        "desde": 1,
+        "hasta": 1,
+        "plan": "Estación",
+        "mensual": 1500,
+        "anual": 14400
+      },
+      {
+        "desde": 2,
+        "hasta": 2,
+        "plan": "Red",
+        "mensual": 2200,
+        "anual": 21000
+      },
+      {
+        "desde": 3,
+        "hasta": 3,
+        "plan": "Red",
+        "mensual": 2900,
+        "anual": 27500
+      },
+      {
+        "desde": 4,
+        "hasta": 4,
+        "plan": "Red",
+        "mensual": 3600,
+        "anual": 34500
+      },
+      {
+        "desde": 5,
+        "hasta": 5,
+        "plan": "Red",
+        "mensual": 4300,
+        "anual": 41000
+      },
+      {
+        "desde": 6,
+        "hasta": 15,
+        "plan": "Grupo",
+        "mensual": 5000,
+        "anual": 48000
+      },
+      {
+        "desde": 16,
+        "hasta": null,
+        "plan": "Corporativo",
+        "mensual": null,
+        "anual": null
+      }
+    ],
+    "condiciones": [
+      "La anualidad anticipada equivale a alrededor de 20% de descuento en todos los tramos.",
+      "Sin cargo de implementación en ningún plan.",
+      "Se cobra por estaciones monitoreadas, no por estaciones en propiedad.",
+      "En la modalidad anual el precio queda congelado 12 meses.",
+      "Cancelación proporcional en la anualidad: se devuelven los meses que no transcurrieron."
+    ],
+    "comercializadora": {
+      "nombre": "Licencia Comercializadora Regional",
+      "mensual": 8500,
+      "anual": 55000,
+      "para": "Comercializadoras mayoristas: prospección y colocación de volumen, no fijación de precio al público propio.",
+      "incluye": [
+        "Cobertura de una región completa de varios estados y acceso al padrón nacional para prospectar en otras plazas.",
+        "Insignia «Riesgo de exhibición» en cada estación que publica dentro del 10% más caro de su mercado local.",
+        "Hasta 15 instancias acotadas al radio de competencia de sus clientes compradores.",
+        "Mensual sin plazo forzoso, con 30 días naturales de aviso para cancelar."
+      ],
+      "fuente": "Propuesta vigente de Licencia Comercializadora Regional (octubre de 2026)"
+    }
+  }
+}
