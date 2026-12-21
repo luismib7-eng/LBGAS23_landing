@@ -1,0 +1,78 @@
+# Recalcula las cifras del sitio a partir de los CSV públicos del tablero y las
+# escribe dentro de index.html.
+#
+# Corre solo:
+#   · cada lunes a las 16:17 UTC (después del corte de los lunes, 14:00 UTC);
+#   · cada vez que usted sube index.html o edita contexto.json o construir_metricas.py,
+#     para que un archivo viejo nunca deje publicadas cifras viejas;
+#   · a mano: Actions → «Cifras semanales del sitio» → «Run workflow».
+# El commit que hace este flujo no lo vuelve a disparar (GitHub no encadena
+# ejecuciones hechas con su propio token), así que no hay ciclos.
+#
+# Este flujo LEE el repositorio del tablero y NUNCA le escribe: lo descarga con
+# persist-credentials: false en una carpeta aparte, y el único `git push` corre
+# dentro de la carpeta de ESTE repositorio.
+#
+# Si el cálculo falla, no se publica nada: el sitio sigue con su último corte bueno.
+name: Cifras semanales del sitio
+
+on:
+  schedule:
+    - cron: "17 16 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - contexto.json
+      - construir_metricas.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cifras-semanales
+  cancel-in-progress: false
+
+jobs:
+  cifras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Sitio
+        uses: actions/checkout@v5
+        with:
+          path: sitio
+
+      - name: Tablero (solo lectura, solo tres archivos)
+        uses: actions/checkout@v5
+        with:
+          repository: luismib7-eng/LB-GAS-23_Dashboard
+          path: tablero
+          # Si el tablero es privado, crea el secreto TABLERO_LECTURA con un token de
+          # grano fino limitado a ese repositorio y a «Contents: Read-only».
+          token: ${{ secrets.TABLERO_LECTURA || github.token }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            fallback.csv
+            catalogo_estaciones.csv
+            historico.csv
+          sparse-checkout-cone-mode: false
+
+      - name: Calcular las cifras y escribirlas en index.html
+        run: python3 sitio/construir_metricas.py --origen tablero
+
+      - name: Publicar si cambiaron
+        working-directory: sitio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "Sin cambios en las cifras."
+            exit 0
+          fi
+          CORTE=$(python3 -c 'import re,json;s=open("index.html",encoding="utf-8").read();print(json.loads(re.search(r"id=\"metricas\">(.*?)</script>",s,re.S).group(1).replace("<\\/","</"))["corte"])')
+          git commit -m "Cifras del corte ${CORTE}"
+          git push
