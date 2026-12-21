@@ -651,7 +651,7 @@ def actualizar_csp(pagina):
     csp = ("default-src 'none'; "
            f"script-src {huella(guiones[0])}; "
            f"style-src {huella(estilos[0])}; "
-           "img-src 'self' data:; font-src data:; connect-src 'none'; "
+           "img-src 'self' data:; font-src data:; media-src 'self'; connect-src 'none'; "
            "object-src 'none'; base-uri 'none'; form-action 'none'")
     nueva, n = re.subn(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*(">)',
                        lambda mo: mo.group(1) + csp + mo.group(2), pagina)

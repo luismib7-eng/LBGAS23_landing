@@ -6,6 +6,7 @@ en `index.html`: estilos, código, fuentes, logotipo, favicon y las cifras del �
 ```
 index.html               todo el sitio
 og-image.png             imagen de vista previa para WhatsApp y LinkedIn
+demo.mp4                 recorrido grabado del tablero (74 s, corte del 21 dic 2026); no se actualiza solo
 contexto.json            textos y precios que se editan a mano (se publica: nada confidencial)
 construir_metricas.py    calcula las cifras y las escribe dentro de index.html
 LEEME.md · LICENSE
@@ -36,6 +37,9 @@ LEEME.md · LICENSE
   flujos fallidos en *Settings → Notifications → Actions*.
 - **`contexto.json` es público:** nunca ponga ahí datos fiscales, bancarios ni nombres de
   clientes.
+- **El video es una grabación fija.** Sus cifras son las del corte del 21 de diciembre de
+  2026 y así lo dice la página. Para renovarlo, reemplace `demo.mp4` por uno nuevo con el
+  mismo nombre; si cambia su duración, actualice los tiempos de los capítulos en `index.html`.
 - **Dirección pública:** `sitio_url` en `contexto.json`. Cámbiela cuando exista un dominio
   propio.
 
