@@ -104,9 +104,27 @@
       "fuente": "Propuesta vigente de Licencia Comercializadora Regional (octubre de 2026)"
     }
   },
-  "noticias_revisado": "2026-12-21",
+  "noticias_revisado": "2026-12-28",
   "_noticias": "Bloque «El sector, al día». Lo renueva cada semana una tarea programada que revisa la página de ONEXPO Nacional y medios del sector. Reglas: máximo 4 notas, de la más reciente a la más antigua, ninguna de más de 60 días; resumen propio (sin copiar frases de la fuente); cifras de terceros solo como las declaró la fuente, con su fecha; nunca cifras del tablero dentro del texto (cambian cada semana); siempre con enlace.",
   "noticias": [
+    {
+      "fecha": "2026-12-28",
+      "fuente": "Profeco",
+      "con_datos_de": "vía Notisistema",
+      "titulo": "Profeco cierra el año con diésel en $26.98 y Regular en $23.73",
+      "resumen": "En su reporte semanal del 28 de diciembre, el titular de la Profeco informó promedios nacionales por debajo de los topes del acuerdo voluntario (Premium, sin tope, en $28.65), aunque reconoció que todavía hay estaciones que venden diésel arriba de $28.",
+      "lectura": "Dos centavos de holgura en el promedio no dicen cuántas estaciones publican $27.00 exactos: el tablero aplica la lectura estricta de «menor a $27.00» estación por estación.",
+      "url": "https://www.notisistema.com/noticias/mayoria-de-gasolineras-venden-el-diesel-y-la-magna-por-abajo-de-lo-acordado-con-sheinbaum-profeco/"
+    },
+    {
+      "fecha": "2026-12-25",
+      "fuente": "Excélsior",
+      "con_datos_de": "SHCP, vía DOF",
+      "titulo": "Hacienda sostiene el estímulo al diésel y fija las cuotas del IEPS para 2027",
+      "resumen": "Para la última semana del año, el estímulo al IEPS del diésel subió a 47.12% y la Magna recuperó un apoyo de 2.4%; desde el 1 de enero de 2027 las cuotas actualizadas serán de $6.9593 por litro en Magna y $7.6483 en diésel, según Hacienda. La ONEXPO advirtió que la operación de algunas estaciones «no será sostenible».",
+      "lectura": "El estímulo cambia cada semana y mueve su costo de reposición; sin su costo por litro, el tablero muestra el diferencial contra sus competidores, no su margen.",
+      "url": "https://www.excelsior.com.mx/finanzas/hacienda-despide-2026-con-subsidios-magna-y-diesel-gasolineros-lanzan-alerta"
+    },
     {
       "fecha": "2026-12-17",
       "fuente": "ONEXPO Nacional",
@@ -118,30 +136,12 @@
     },
     {
       "fecha": "2026-12-14",
-      "fuente": "Profeco",
-      "con_datos_de": "vía Tiempo",
-      "titulo": "Profeco: diésel promedia $26.98 y Regular $23.69",
-      "resumen": "Con corte al 11 de diciembre, los promedios nacionales de ambos combustibles quedaron por debajo de los topes acordados; el del diésel, dos centavos abajo de $27.00.",
-      "lectura": "Un promedio pegado al tope puede esconder a miles de estaciones que publican exactamente $27.00. El tablero las cuenta una por una.",
-      "url": "https://www.tiempo.com.mx/local/promedia-diesel-2698-y-gasolina-regular-2369-en-mexico-profeco/"
-    },
-    {
-      "fecha": "2026-12-09",
       "fuente": "ONEXPO Nacional",
-      "con_datos_de": "vía Expansión",
-      "titulo": "El gremio pide reconocer +$0.50 en Magna y hasta +$0.80 en diésel para 2027",
-      "resumen": "La ONEXPO declaró un margen operativo promedio de $2.10 por litro en Magna y $1.58 en diésel, y pidió ajustes por inflación, salarios y regulación.",
-      "lectura": "Es un promedio declarado por la cámara, no el margen de ninguna estación: sin su costo por litro, el tablero muestra diferencial, no margen.",
-      "url": "https://expansion.mx/empresas/2026/12/09/gasolineros-piden-reconocer-inflacion-salarios-y-regulacion"
-    },
-    {
-      "fecha": "2026-11-30",
-      "fuente": "Líder Empresarial",
-      "con_datos_de": "",
-      "titulo": "Acuerdo 177/2026: las gasolineras, rumbo a los pagos digitales",
-      "resumen": "El acuerdo incluye la venta de gasolina y diésel entre las actividades que podrán operar solo con pagos electrónicos; Hacienda aclaró que el efectivo sigue en diciembre y que la transición será gradual a partir de 2027.",
-      "lectura": "",
-      "url": "https://www.liderempresarial.com/guanajuato-gasolineras-pagos-digitales-2027/"
+      "con_datos_de": "vía Surtidores Latam",
+      "titulo": "El gremio llevará a la revisión de febrero una petición de mayor margen",
+      "resumen": "Cuando venza el acuerdo voluntario en febrero de 2027, la ONEXPO pedirá sumar 50 centavos por litro a la utilidad en Regular y de 70 a 80 centavos en diésel, según su presidente, Enrique Félix Robelo, quien aclaró que eso no se traduce de forma automática en un alza al público y alertó que el convenio de comisiones bancarias vence en enero.",
+      "lectura": "Lo que se acuerde en febrero mueve el techo de precio de su plaza: conviene llegar sabiendo dónde está frente a cada competidor de su radio de 5 km.",
+      "url": "https://www.onexpo.com.mx/NOTICIAS/SOLICITARAN-GASOLINEROS-REVISION-DEL-ACUERDO-SEMES_CX6nY/"
     }
   ]
 }
